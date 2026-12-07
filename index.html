@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratório de POO · Python 3</title>
+  <meta name="description" content="Laboratório interativo e offline para aprender orientação a objetos em Python 3: objetos, classes, referências, herança, MRO, dunders e exceções.">
+  <meta name="theme-color" content="#f6efdd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14211e" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('poo-lab-v1');
+        var saved = raw ? JSON.parse(raw).theme : null;
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="#/" aria-label="Laboratório de POO, ir para o início">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="6"></circle>
+          <circle cx="21" cy="20" r="5"></circle>
+          <path d="M15.5 16.5 18 18"></path>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+          <circle cx="21" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </span>
+      <span>Laboratório de POO</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#/" data-nav>Estações</a>
+      <a href="#/bancada" data-nav>Bancada</a>
+      <a href="#/glossario" data-nav>Glossário</a>
+      <a href="#/sobre" data-nav>Sobre</a>
+      <a href="tests.html">Testes</a>
+    </nav>
+    <div class="header-actions">
+      <span class="badge badge--accent" data-header-progress aria-label="0 de 7 estações concluídas">0/7</span>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Alternar tema" aria-pressed="false" title="Alternar tema">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+        <span class="visually-hidden" data-theme-label>Tema escuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="site-main" data-app tabindex="-1">
+    <noscript>
+      <div class="panel card-pad">
+        <h1>JavaScript é necessário</h1>
+        <p>Este laboratório é uma aplicação estática que simula o runtime no navegador. Ative o JavaScript para usar as estações, a bancada e o inspector.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Laboratório de POO</strong> — adaptação didática interativa da obra <em>Python: Orientação a Objetos</em>, de Prof. Dr. Dilermando Piva Jr. Os exemplos foram reescritos para Python 3.</p>
+      <p>Sem backend, sem CDN e sem analytics. O PDF de origem não é publicado nem oferecido para download. <a href="#/sobre">Créditos e adaptação</a> · <a href="tests.html">Testes</a> · <a href="LICENSE">Licença MIT</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/ui/app.js"></script>
+</body>
+</html>

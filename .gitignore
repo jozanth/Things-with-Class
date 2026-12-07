@@ -1,0 +1,17 @@
+# Material de origem: não publicar nem versionar
+POO_material.pdf
+POO_material.pdf:Zone.Identifier
+*.pdf
+*:Zone.Identifier
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Dependências e artefatos locais
+node_modules/
+*.log

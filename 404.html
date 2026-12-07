@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Página não encontrada · Laboratório de POO</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f6efdd;
+      --ink: #1c2a31;
+      --ink-soft: #4b5a60;
+      --accent: #b7422c;
+      --teal: #17655f;
+      --line: rgba(28, 42, 49, .2);
+      --grid: rgba(42, 86, 92, .075);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #14211e;
+        --ink: #eaf2e8;
+        --ink-soft: #b4c7bd;
+        --accent: #ee8a6d;
+        --teal: #7acbbd;
+        --line: rgba(234, 242, 232, .22);
+        --grid: rgba(184, 220, 199, .06);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+    main {
+      width: min(100%, 640px);
+      padding: clamp(1.2rem, 4vw, 2.2rem);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
+    }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 3.4rem;
+      height: 3.4rem;
+      margin-bottom: 1rem;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      font-family: Consolas, monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .eyebrow {
+      margin: 0 0 .3rem;
+      color: var(--accent);
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 .6rem;
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      line-height: 1.15;
+    }
+    p { margin: 0 0 .9rem; color: var(--ink-soft); }
+    code {
+      padding: .1rem .3rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: .9em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.6rem;
+      padding: .5rem .9rem;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff8ef;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    a:hover, a:focus-visible { filter: brightness(1.08); }
+    .small { margin-top: 1rem; font-size: .8rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">404</div>
+    <p class="eyebrow">Rota não encontrada</p>
+    <h1>Este arquivo não faz parte do laboratório.</h1>
+    <p>O caminho <code id="path">desconhecido</code> não corresponde a uma página publicada. As rotas do laboratório usam hash, por exemplo <code>#/estacao/1</code>, e são servidas pelo <code>index.html</code>.</p>
+    <a href="./" data-home>Voltar ao laboratório</a>
+    <p class="small">O PDF de origem não é publicado nem servido pelo site. Créditos e adaptação estão na página “Sobre”.</p>
+  </main>
+  <script>
+    (function () {
+      var path = document.getElementById('path');
+      if (path) path.textContent = location.pathname || '/';
+      var segments = location.pathname.split('/').filter(Boolean);
+      var marker = segments.indexOf('Things-with-Class');
+      var base = marker >= 0 ? '/' + segments.slice(0, marker + 1).join('/') + '/' : '/';
+      var link = document.querySelector('[data-home]');
+      if (link) link.href = base;
+    })();
+  </script>
+</body>
+</html>

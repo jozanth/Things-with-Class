@@ -1,0 +1,10 @@
+services:
+  laboratorio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: laboratorio-poo:local
+    container_name: laboratorio-poo
+    ports:
+      - "8080:80"
+    restart: unless-stopped

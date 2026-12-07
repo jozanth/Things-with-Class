@@ -1,0 +1,47 @@
+{
+  "name": "Laboratório de POO",
+  "short_name": "Lab POO",
+  "description": "Laboratório interativo e offline para aprender orientação a objetos em Python 3, com runtime didático, inspector, trace e sete estações.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f6efdd",
+  "theme_color": "#17655f",
+  "categories": ["education", "developer", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Começar pela estação 1",
+      "short_name": "Estação 1",
+      "url": "./#/estacao/1"
+    },
+    {
+      "name": "Abrir a bancada livre",
+      "short_name": "Bancada",
+      "url": "./#/bancada"
+    },
+    {
+      "name": "Executar os testes",
+      "short_name": "Testes",
+      "url": "./tests.html"
+    }
+  ]
+}

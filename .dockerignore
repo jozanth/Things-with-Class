@@ -1,0 +1,12 @@
+.git
+.gitignore
+openspec
+POO_material.pdf
+POO_material.pdf:Zone.Identifier
+*.pdf
+*:Zone.Identifier
+node_modules
+*.mjs
+*.log
+.DS_Store
+Thumbs.db
